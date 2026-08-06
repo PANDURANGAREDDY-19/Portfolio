@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kotte Panduranga Reddy | AI Engineer & Data Scientist Portfolio</title>
+  <meta name="description" content="Official Portfolio of Kotte Panduranga Reddy - Computer Science Undergraduate, AI & Software Engineer Intern at Oscowl AI and Viswam AI specializing in Machine Learning, Speech AI, and Full-Stack Development." />
+  <meta name="keywords" content="Kotte Panduranga Reddy, Portfolio, AI Engineer, Machine Learning, Data Science, Speech AI, Oscowl AI, Viswam AI, CatBoost, Flask, Cloud Run" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <script type="module" crossorigin src="/assets/index-DQt5XR-C.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CHenkCDa.css">
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Dynamic Background Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#hero" class="nav-brand">KPR<span style="color: var(--accent-cyan);">.</span></a>
+    
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme"></button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-text-area animate-on-scroll">
+        <div class="hero-status-tag">
+          <span class="status-dot"></span>
+          <span>Open for AI & Engineering Roles</span>
+        </div>
+        <h1 class="hero-title">Hi, I'm <br/><span class="highlight">Panduranga Reddy</span></h1>
+        
+        <div class="typing-container">
+          <span id="typing-text"></span><span class="typing-cursor"></span>
+        </div>
+
+        <p class="hero-description">
+          Computer Science & Engineering undergraduate passionate about <strong>Machine Learning</strong>, <strong>Speech AI</strong>, and <strong>Full-Stack Cloud Development</strong>. Experienced intern at Oscowl AI & Viswam AI.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View My Projects
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/PANDURANGAREDDY-19" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/pandurangareddy-kotte" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn Profile">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:kotte.pandurangareddy@gmail.com" class="social-link" title="Send Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- User Image Showcase Frame -->
+      <div class="hero-image-wrapper animate-on-scroll">
+        <div class="image-glow-backdrop"></div>
+        
+        <div class="floating-badge badge-top-right">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Speech AI & ASR</span>
+        </div>
+
+        <div class="profile-card-frame">
+          <div class="profile-img-container">
+            <img src="./profile.jpg" alt="Kotte Panduranga Reddy Profile Photo" class="profile-img" />
+          </div>
+        </div>
+
+        <div class="floating-badge badge-bottom-left">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/><path d="m5 7-3 5 3 5"/><path d="m19 7 3 5-3 5"/></svg>
+          <span>Guinness World Record Holder</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Coursework Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-subtitle">Background</span>
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="section-desc">Building intelligent algorithms, full-stack systems, and speech processing pipelines with analytical rigour.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <div class="glass-card animate-on-scroll">
+          <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--accent-cyan);">Core Engineering Philosophy</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">
+            Computer Science and Engineering undergraduate with strong fundamentals in Data Structures, Algorithms, Object-Oriented Programming, and System Integration. Possessing hands-on exposure to full-stack development, machine learning model evaluation, speech synthesis, and cloud deployment on Google Cloud Run.
+          </p>
+        </div>
+
+        <div class="glass-card animate-on-scroll">
+          <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--accent-purple);">Relevant Academic Coursework</h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted);">
+            <li style="display: flex; align-items: center; gap: 0.6rem;">
+              <span style="color: var(--accent-cyan);">✦</span> Data Structures and Algorithms (DSA)
+            </li>
+            <li style="display: flex; align-items: center; gap: 0.6rem;">
+              <span style="color: var(--accent-cyan);">✦</span> Object-Oriented Programming (OOP)
+            </li>
+            <li style="display: flex; align-items: center; gap: 0.6rem;">
+              <span style="color: var(--accent-cyan);">✦</span> Database Management Systems (DBMS)
+            </li>
+            <li style="display: flex; align-items: center; gap: 0.6rem;">
+              <span style="color: var(--accent-cyan);">✦</span> Software Engineering & SDLC
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience Section -->
+  <section id="experience" class="section" style="background: rgba(0,0,0,0.15);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-subtitle">Career Path</span>
+        <h2 class="section-title">Work Experience</h2>
+        <p class="section-desc">Hands-on software engineering & AI internship roles solving real-world audio processing & speech AI problems.</p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+
+        <!-- Oscowl AI -->
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="company-header">
+              <div>
+                <h3 class="job-role">AI & Software Engineer Intern</h3>
+                <span class="company-name">Oscowl AI</span>
+              </div>
+              <span class="job-date">May 2026 – Present</span>
+            </div>
+            <ul class="job-points">
+              <li>Contribute to a real-time speech-processing product as part of the core engineering team.</li>
+              <li>Focus on the audio synthesis stage of the processing pipeline for high-fidelity speech delivery.</li>
+              <li>Collaborate with cross-functional engineers to debug complex audio processing workflows.</li>
+              <li>Refine backend workflows to improve overall output reliability and throughput.</li>
+              <li>Author internal technical documentation supporting cross-team knowledge sharing on speech-synthesis techniques.</li>
+            </ul>
+            <div class="tech-stack-pills">
+              <span class="tech-pill">Speech Synthesis</span>
+              <span class="tech-pill">Audio Processing</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Debugging</span>
+              <span class="tech-pill">Documentation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Viswam AI -->
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="company-header">
+              <div>
+                <h3 class="job-role">Intern (ASR Team Lead)</h3>
+                <span class="company-name">Viswam AI</span>
+              </div>
+              <span class="job-date">May 2026 – Present</span>
+            </div>
+            <ul class="job-points">
+              <li>Lead data collection and preprocessing for a specialized Telugu Automatic Speech Recognition (ASR) model.</li>
+              <li>Prepare audio-text training corpora and coordinate directly with the model training team.</li>
+              <li>Guide multiple intern teams on project tasks, priorities, and code quality standards.</li>
+              <li>Streamline status updates between intern teams and project managers, improving delivery coordination.</li>
+            </ul>
+            <div class="tech-stack-pills">
+              <span class="tech-pill">Telugu ASR</span>
+              <span class="tech-pill">Data Preprocessing</span>
+              <span class="tech-pill">Audio Corpora</span>
+              <span class="tech-pill">Team Leadership</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Showcase Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-subtitle">Portfolio Showcase</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">Innovative agentic AI systems, web applications, and machine learning models.</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="projects-filter-bar animate-on-scroll">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="ai-ml">AI & Machine Learning</button>
+        <button class="filter-btn" data-filter="fullstack">Full-Stack & Web</button>
+        <button class="filter-btn" data-filter="hackathons">Hackathons</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projects-grid">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills" class="section" style="background: rgba(0,0,0,0.15);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-subtitle">Technical Toolkit</span>
+        <h2 class="section-title">Skills & Capabilities</h2>
+        <p class="section-desc">A deep dive into my programming expertise, machine learning algorithms, and engineering tools.</p>
+      </div>
+
+      <div class="skills-categories-grid">
+
+        <!-- Card 1: Programming & ML -->
+        <div class="glass-card skill-category-card animate-on-scroll">
+          <div class="skill-category-header">
+            <div class="category-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="category-title">Programming & ML</h3>
+          </div>
+          <div class="skill-items-list">
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Python (Advanced)</span><span class="skill-level">95%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="95"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Machine Learning (CatBoost, SVM, RF)</span><span class="skill-level">90%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Java & C</span><span class="skill-level">82%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="82"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">JavaScript & Web Tech</span><span class="skill-level">85%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Deep Learning & Speech AI -->
+        <div class="glass-card skill-category-card animate-on-scroll">
+          <div class="skill-category-header">
+            <div class="category-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </div>
+            <h3 class="category-title">Speech AI & Deep Learning</h3>
+          </div>
+          <div class="skill-items-list">
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Automatic Speech Recognition (ASR)</span><span class="skill-level">92%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="92"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Transformer Models & Encoder-Decoder</span><span class="skill-level">88%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="88"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Speech-to-Speech Translation</span><span class="skill-level">85%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Predictive Modeling & EDA</span><span class="skill-level">90%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Databases & Tools -->
+        <div class="glass-card skill-category-card animate-on-scroll">
+          <div class="skill-category-header">
+            <div class="category-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 class="category-title">Databases, Web & Cloud</h3>
+          </div>
+          <div class="skill-items-list">
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">SQL, PostgreSQL, SQLite, MongoDB</span><span class="skill-level">90%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Flask & REST API Development</span><span class="skill-level">88%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="88"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Google Cloud Run & Linux</span><span class="skill-level">85%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
+            </div>
+            <div class="skill-item-row">
+              <div class="skill-info"><span class="skill-name">Git, GitHub & Version Control</span><span class="skill-level">92%</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="92"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Core Competencies Tags -->
+      <div style="margin-top: 3rem;" class="animate-on-scroll">
+        <h3 style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1rem; text-align: center;">Core Professional Competencies</h3>
+        <div class="competencies-pills" style="justify-content: center;">
+          <span class="competency-tag">Debugging & Troubleshooting</span>
+          <span class="competency-tag">Analytical Thinking</span>
+          <span class="competency-tag">Problem Solving</span>
+          <span class="competency-tag">Technical Documentation</span>
+          <span class="competency-tag">Team Collaboration</span>
+          <span class="competency-tag">Adaptability</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Achievements & Certifications Section -->
+  <section id="achievements" class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-subtitle">Recognition</span>
+        <h2 class="section-title">Hackathons & Certifications</h2>
+        <p class="section-desc">World-record participation and industry certifications validating software & AI skills.</p>
+      </div>
+
+      <!-- Guinness World Record Banner -->
+      <div class="world-record-banner animate-on-scroll">
+        <div class="record-badge-icon">🏆</div>
+        <div class="record-info-content">
+          <span class="badge" style="margin-bottom: 0.5rem;">Guinness World Record Event</span>
+          <h3>GDG Hyderabad Agentathon Participant</h3>
+          <p>Participated in the Guinness World Record setting event for the most participants in a single hackathon. Gained hands-on exposure to large-scale collaborative AI agent development and real-world problem-solving workflows.</p>
+        </div>
+      </div>
+
+      <!-- Certifications Grid -->
+      <div class="certifications-grid">
+        <div class="glass-card cert-card animate-on-scroll">
+          <div class="cert-icon">DC</div>
+          <div class="cert-details">
+            <h4>Data Analyst Associate</h4>
+            <span class="cert-issuer">DataCamp</span>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card animate-on-scroll">
+          <div class="cert-icon">IBM</div>
+          <div class="cert-details">
+            <h4>Python for Data Science</h4>
+            <span class="cert-issuer">IBM</span>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card animate-on-scroll">
+          <div class="cert-icon">UI</div>
+          <div class="cert-details">
+            <h4>Automation Associate Developer</h4>
+            <span class="cert-issuer">UiPath</span>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card animate-on-scroll">
+          <div class="cert-icon">IBM</div>
+          <div class="cert-details">
+            <h4>Cybersecurity Fundamentals</h4>
+            <span class="cert-issuer">IBM</span>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card animate-on-scroll">
+          <div class="cert-icon">MDB</div>
+          <div class="cert-details">
+            <h4>Associate Database Administrator</h4>
+            <span class="cert-issuer">MongoDB</span>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card animate-on-scroll">
+          <div class="cert-icon">RPi</div>
+          <div class="cert-details">
+            <h4>Databases and SQL</h4>
+            <span class="cert-issuer">Raspberry Pi Foundation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education Subsection -->
+      <div style="margin-top: 4rem;" class="animate-on-scroll">
+        <h3 style="font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: 2rem; color: var(--accent-cyan);">Education</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+          
+          <div class="glass-card">
+            <span class="badge" style="margin-bottom: 0.5rem;">Expected Jul 2027</span>
+            <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);">Bachelor of Technology (B.Tech)</h4>
+            <p style="color: var(--accent-cyan); font-weight: 600;">Computer Science and Engineering</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.4rem;">RGM College of Engineering and Technology</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge" style="margin-bottom: 0.5rem;">Graduated 2023</span>
+            <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);">Pre-University Course (PUC)</h4>
+            <p style="color: var(--accent-cyan); font-weight: 600;">Mathematics & Sciences</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.4rem;">IIIT Srikakulam</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section" style="background: rgba(0,0,0,0.15);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-subtitle">Get In Touch</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-desc">Have an opportunity, collaboration idea, or project query? Reach out directly!</p>
+      </div>
+
+      <div class="contact-wrapper">
+        
+        <!-- Contact Meta Cards -->
+        <div class="contact-info-cards animate-on-scroll">
+          
+          <div class="glass-card contact-card">
+            <div class="contact-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-meta">
+              <span>Email</span>
+              <p><a href="mailto:kotte.pandurangareddy@gmail.com">kotte.pandurangareddy@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card">
+            <div class="contact-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-meta">
+              <span>Phone</span>
+              <p><a href="tel:+918897277078">+91 8897277078</a></p>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card">
+            <div class="contact-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-meta">
+              <span>Location</span>
+              <p>Nandyal, Andhra Pradesh, India</p>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card">
+            <div class="contact-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="contact-meta">
+              <span>LinkedIn</span>
+              <p><a href="https://linkedin.com/in/pandurangareddy-kotte" target="_blank" rel="noopener noreferrer">pandurangareddy-kotte</a></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Contact Form -->
+        <form id="contact-form" class="glass-card contact-form animate-on-scroll">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-control" placeholder="John Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" class="form-control" placeholder="john@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" class="form-control" placeholder="Opportunity / Collaboration" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-control" placeholder="Type your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%;">
+            Send Message
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Details Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close modal">✕</button>
+      <div id="modal-content-area"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Kotte Panduranga Reddy. Built with HTML5, CSS3 & JavaScript.</p>
+      <div class="hero-socials">
+        <a href="https://github.com/PANDURANGAREDDY-19" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a href="https://linkedin.com/in/pandurangareddy-kotte" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
