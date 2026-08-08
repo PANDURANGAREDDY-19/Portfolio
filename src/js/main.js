@@ -3,18 +3,19 @@ import { initTheme } from './theme.js';
 import { initProjects } from './projectsData.js';
 import { initAnimations } from './animations.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   initTheme();
   initParticles();
   initProjects();
   initAnimations();
 
-  // Mobile menu navigation toggle
+  // Mobile menu navigation toggle with click-outside dismiss
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('nav-links');
 
   if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener('click', () => {
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       navLinks.classList.toggle('active');
     });
 
@@ -23,5 +24,17 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.classList.remove('active');
       });
     });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !mobileBtn.contains(e.target)) {
+        navLinks.classList.remove('active');
+      }
+    });
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}

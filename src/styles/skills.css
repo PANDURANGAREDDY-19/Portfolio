@@ -1,7 +1,7 @@
 /* Skills Section */
 .skills-categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 2rem;
 }
 
@@ -33,49 +33,39 @@
   font-weight: 700;
 }
 
-.skill-items-list {
+.skills-badge-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
-.skill-item-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.skill-name {
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
   color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
 }
 
-.skill-level {
+.skill-chip:hover {
+  background: var(--gradient-badge);
+  border-color: var(--accent-cyan);
   color: var(--accent-cyan);
-  font-size: 0.85rem;
-}
-
-.skill-bar-bg {
-  height: 8px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-
-.skill-bar-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--gradient-cyber);
-  width: 0%;
-  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(-3px);
   box-shadow: var(--glow-cyan);
+}
+
+.skill-chip .chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
 }
 
 .competencies-pills {

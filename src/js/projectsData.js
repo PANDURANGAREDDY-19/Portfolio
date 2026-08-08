@@ -71,7 +71,7 @@ export const projects = [
   },
   {
     id: "gdg-agentathon",
-    title: "GDG Hyderabad Agentathon (Guinness World Record)",
+    title: "GDG Hyderabad Agentathon",
     category: "hackathons",
     categoryLabel: "Guinness World Record Event",
     date: "2025 / 2026",
@@ -94,53 +94,20 @@ export const projects = [
 ];
 
 export function initProjects() {
-  const grid = document.getElementById('projects-grid');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const modalBackdrop = document.getElementById('modal-backdrop');
   const modalContainer = document.getElementById('modal-content-area');
   const modalClose = document.getElementById('modal-close');
 
-  if (!grid) return;
-
-  function renderProjects(filter = 'all') {
-    const filtered = filter === 'all' 
-      ? projects 
-      : projects.filter(p => p.category === filter);
-
-    grid.innerHTML = filtered.map(p => `
-      <div class="glass-card project-card animate-on-scroll" data-id="${p.id}">
-        <div class="project-card-header">
-          <span class="project-tag">${p.categoryLabel}</span>
-          <span class="project-date">${p.date}</span>
-        </div>
-        <h3 class="project-title">${p.title}</h3>
-        <p class="project-desc">${p.summary}</p>
-        <div class="project-metrics">
-          ${p.metrics.map(m => `
-            <div class="metric-item">
-              <span class="metric-val">${m.val}</span>
-              <span class="metric-label">${m.label}</span>
-            </div>
-          `).join('')}
-        </div>
-        <div class="tech-stack-pills" style="margin-bottom: 1rem;">
-          ${p.tech.slice(0, 4).map(t => `<span class="tech-pill">${t}</span>`).join('')}
-        </div>
-        <div class="project-footer">
-          <button class="btn-details" data-id="${p.id}">
-            View Details 
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-    `).join('');
-
-    // Attach details click
-    document.querySelectorAll('.btn-details').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = e.currentTarget.getAttribute('data-id');
-        openModal(id);
-      });
+  function applyFilter(category = 'all') {
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+      const cardCategory = card.getAttribute('data-category');
+      if (category === 'all' || cardCategory === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
     });
   }
 
@@ -150,7 +117,7 @@ export function initProjects() {
 
     modalContainer.innerHTML = `
       <div class="project-tag" style="margin-bottom: 0.5rem;">${p.categoryLabel} • ${p.date}</div>
-      <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-main);">${p.title}</h2>
+      <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-main);">${p.title}</h2>
       <div class="tech-stack-pills" style="margin-bottom: 1.5rem;">
         ${p.tech.map(t => `<span class="tech-pill" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">${t}</span>`).join('')}
       </div>
@@ -164,11 +131,23 @@ export function initProjects() {
     modalBackdrop.classList.remove('active');
   }
 
+  // Attach filter button click listeners
   filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderProjects(btn.getAttribute('data-filter'));
+      const filterCategory = btn.getAttribute('data-filter');
+      applyFilter(filterCategory);
+    });
+  });
+
+  // Attach modal detail buttons listeners
+  document.querySelectorAll('.btn-details').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = e.currentTarget.getAttribute('data-id');
+      openModal(id);
     });
   });
 
@@ -179,5 +158,5 @@ export function initProjects() {
     });
   }
 
-  renderProjects('all');
+  applyFilter('all');
 }

@@ -73,13 +73,53 @@ export function initAnimations() {
     });
   }, 1000);
 
-  // 4. Contact Form Submission Toast Simulation
+  // 4. Real Email Delivery via Web3Forms API with mailto fallback
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      showToast("Message sent successfully! Panduranga Reddy will respond shortly.");
-      contactForm.reset();
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `Sending...`;
+
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showToast("Message sent to kotte.pandurangareddy@gmail.com!");
+          contactForm.reset();
+        } else {
+          showToast(result.message || "Failed to send via Web3Forms. Opening email client...");
+          // Fallback to mailto if API key pending or fails
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const subject = document.getElementById('subject').value;
+          const message = document.getElementById('message').value;
+          const mailtoUrl = `mailto:kotte.pandurangareddy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+          setTimeout(() => { window.location.href = mailtoUrl; }, 1500);
+          contactForm.reset();
+        }
+      } catch (error) {
+        showToast("Network error. Opening default email client...");
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        const mailtoUrl = `mailto:kotte.pandurangareddy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+        setTimeout(() => { window.location.href = mailtoUrl; }, 1500);
+        contactForm.reset();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
     });
   }
 }

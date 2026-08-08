@@ -32,7 +32,7 @@
 
   <!-- Navbar -->
   <nav class="navbar">
-    <a href="#hero" class="nav-brand">KPR<span style="color: var(--accent-cyan);">.</span></a>
+    <a href="#hero" class="nav-brand">KPRR<span style="color: var(--accent-cyan);"></span></a>
     
     <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
@@ -44,6 +44,10 @@
     </ul>
 
     <div class="nav-actions">
+      <a href="./Kotte_Panduranga_Reddy_Resume.pdf" download="Kotte_Panduranga_Reddy_Resume.pdf" target="_blank" class="btn btn-primary nav-resume-btn" style="padding: 0.45rem 1rem; font-size: 0.85rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>Download Resume</span>
+      </a>
       <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme"></button>
       <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu">☰</button>
     </div>
@@ -72,7 +76,10 @@
             View My Projects
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          <a href="./Kotte_Panduranga_Reddy_Resume.pdf" download="Kotte_Panduranga_Reddy_Resume.pdf" target="_blank" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Download Resume
+          </a>
         </div>
 
         <div class="hero-socials">
@@ -104,8 +111,8 @@
         </div>
 
         <div class="floating-badge badge-bottom-left">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/><path d="m5 7-3 5 3 5"/><path d="m19 7 3 5-3 5"/></svg>
-          <span>Guinness World Record Holder</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Data Science & ML</span>
         </div>
       </div>
     </div>
@@ -238,7 +245,111 @@
 
       <!-- Projects Grid -->
       <div class="projects-grid" id="projects-grid">
-        <!-- Rendered via JavaScript -->
+        
+        <!-- Project 1: Pulse Predict Agent -->
+        <div class="glass-card project-card" data-category="ai-ml" data-id="pulse-predict">
+          <div class="project-card-header">
+            <span class="project-tag">Hackathon / Agentic AI</span>
+            <span class="project-date">December 2025</span>
+          </div>
+          <h3 class="project-title">Pulse Predict Agent</h3>
+          <p class="project-desc">Agentic AI system built to help public hospitals predict patient inflow, optimize staff allocations, and automate night-shift reporting.</p>
+          <div class="project-metrics">
+            <div class="metric-item"><span class="metric-val">Cloud Run</span><span class="metric-label">Deployment</span></div>
+            <div class="metric-item"><span class="metric-val">Healthcare AI</span><span class="metric-label">Domain</span></div>
+          </div>
+          <div class="tech-stack-pills" style="margin-bottom: 1rem;">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Google Cloud Run</span>
+            <span class="tech-pill">Agentic AI</span>
+            <span class="tech-pill">Predictive Modeling</span>
+          </div>
+          <div class="project-footer">
+            <button class="btn-details" data-id="pulse-predict">
+              View Details 
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 2: TaskFlash -->
+        <div class="glass-card project-card" data-category="fullstack" data-id="task-flash">
+          <div class="project-card-header">
+            <span class="project-tag">Full-Stack Web App</span>
+            <span class="project-date">Jul 2025 – Oct 2025</span>
+          </div>
+          <h3 class="project-title">TaskFlash – Micro-Task Time Management</h3>
+          <p class="project-desc">Full-stack Flask web application suggesting real-time 5-to-10-minute micro-tasks to optimize student productivity.</p>
+          <div class="project-metrics">
+            <div class="metric-item"><span class="metric-val">Full-Stack Flask</span><span class="metric-label">Architecture</span></div>
+            <div class="metric-item"><span class="metric-val">Micro-Tasking</span><span class="metric-label">Target</span></div>
+          </div>
+          <div class="tech-stack-pills" style="margin-bottom: 1rem;">
+            <span class="tech-pill">Flask</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">HTML5/CSS3</span>
+            <span class="tech-pill">JavaScript</span>
+          </div>
+          <div class="project-footer">
+            <button class="btn-details" data-id="task-flash">
+              View Details 
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 3: Heart Failure CatBoost -->
+        <div class="glass-card project-card" data-category="ai-ml" data-id="heart-failure-catboost">
+          <div class="project-card-header">
+            <span class="project-tag">Machine Learning / Healthcare</span>
+            <span class="project-date">May 2025 – Jun 2025</span>
+          </div>
+          <h3 class="project-title">Heart Failure Risk Prediction</h3>
+          <p class="project-desc">High-accuracy classification model predicting heart failure risk from clinical parameters using CatBoost benchmarking.</p>
+          <div class="project-metrics">
+            <div class="metric-item"><span class="metric-val">94%</span><span class="metric-label">Accuracy</span></div>
+            <div class="metric-item"><span class="metric-val">0.92</span><span class="metric-label">F1-Score</span></div>
+          </div>
+          <div class="tech-stack-pills" style="margin-bottom: 1rem;">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">CatBoost</span>
+            <span class="tech-pill">Scikit-Learn</span>
+            <span class="tech-pill">Pandas</span>
+          </div>
+          <div class="project-footer">
+            <button class="btn-details" data-id="heart-failure-catboost">
+              View Details 
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 4: GDG Agentathon -->
+        <div class="glass-card project-card" data-category="hackathons" data-id="gdg-agentathon">
+          <div class="project-card-header">
+            <span class="project-tag">Guinness World Record Event</span>
+            <span class="project-date">2025 / 2026</span>
+          </div>
+          <h3 class="project-title">GDG Hyderabad Agentathon</h3>
+          <p class="project-desc">Participated in the Guinness World Record setting event for most participants in a single hackathon, focusing on collaborative AI agent development.</p>
+          <div class="project-metrics">
+            <div class="metric-item"><span class="metric-val">Guinness World Record</span><span class="metric-label">Record</span></div>
+            <div class="metric-item"><span class="metric-val">Multi-Agent Systems</span><span class="metric-label">Focus</span></div>
+          </div>
+          <div class="tech-stack-pills" style="margin-bottom: 1rem;">
+            <span class="tech-pill">AI Agents</span>
+            <span class="tech-pill">Collaborative AI</span>
+            <span class="tech-pill">Hackathon</span>
+            <span class="tech-pill">LLMs</span>
+          </div>
+          <div class="project-footer">
+            <button class="btn-details" data-id="gdg-agentathon">
+              View Details 
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -249,92 +360,69 @@
       <div class="section-header animate-on-scroll">
         <span class="section-subtitle">Technical Toolkit</span>
         <h2 class="section-title">Skills & Capabilities</h2>
-        <p class="section-desc">A deep dive into my programming expertise, machine learning algorithms, and engineering tools.</p>
+        <p class="section-desc">Programming languages, machine learning frameworks, speech AI architectures, and developer tools.</p>
       </div>
 
       <div class="skills-categories-grid">
 
-        <!-- Card 1: Programming & ML -->
+        <!-- Card 1: CS Fundamentals & Programming -->
         <div class="glass-card skill-category-card animate-on-scroll">
           <div class="skill-category-header">
             <div class="category-icon-box">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
-            <h3 class="category-title">Programming & ML</h3>
+            <h3 class="category-title">CS Fundamentals & Programming</h3>
           </div>
-          <div class="skill-items-list">
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Python (Advanced)</span><span class="skill-level">95%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="95"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Machine Learning (CatBoost, SVM, RF)</span><span class="skill-level">90%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Java & C</span><span class="skill-level">82%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="82"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">JavaScript & Web Tech</span><span class="skill-level">85%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
-            </div>
+          <div class="skills-badge-wrap">
+            <span class="skill-chip"><span class="chip-dot"></span>Python (Advanced)</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Data Structures & Algorithms</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Object-Oriented Programming (OOP)</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Java</span>
+            <span class="skill-chip"><span class="chip-dot"></span>C</span>
+            <span class="skill-chip"><span class="chip-dot"></span>JavaScript</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Software Engineering & SDLC</span>
           </div>
         </div>
 
-        <!-- Card 2: Deep Learning & Speech AI -->
+        <!-- Card 2: Machine Learning & Speech AI -->
         <div class="glass-card skill-category-card animate-on-scroll">
           <div class="skill-category-header">
             <div class="category-icon-box">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
             </div>
-            <h3 class="category-title">Speech AI & Deep Learning</h3>
+            <h3 class="category-title">Machine Learning & Speech AI</h3>
           </div>
-          <div class="skill-items-list">
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Automatic Speech Recognition (ASR)</span><span class="skill-level">92%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="92"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Transformer Models & Encoder-Decoder</span><span class="skill-level">88%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="88"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Speech-to-Speech Translation</span><span class="skill-level">85%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Predictive Modeling & EDA</span><span class="skill-level">90%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
-            </div>
+          <div class="skills-badge-wrap">
+            <span class="skill-chip"><span class="chip-dot"></span>Automatic Speech Recognition (ASR)</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Speech-to-Speech Translation</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Transformer Models</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Encoder-Decoder Architectures</span>
+            <span class="skill-chip"><span class="chip-dot"></span>CatBoost</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Random Forest & SVM</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Logistic Regression</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Predictive Modeling & EDA</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Supervised Learning & Model Evaluation</span>
           </div>
         </div>
 
-        <!-- Card 3: Databases & Tools -->
+        <!-- Card 3: Databases, Web & Cloud -->
         <div class="glass-card skill-category-card animate-on-scroll">
           <div class="skill-category-header">
             <div class="category-icon-box">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
-            <h3 class="category-title">Databases, Web & Cloud</h3>
+            <h3 class="category-title">Databases, Web & Cloud Tools</h3>
           </div>
-          <div class="skill-items-list">
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">SQL, PostgreSQL, SQLite, MongoDB</span><span class="skill-level">90%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Flask & REST API Development</span><span class="skill-level">88%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="88"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Google Cloud Run & Linux</span><span class="skill-level">85%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
-            </div>
-            <div class="skill-item-row">
-              <div class="skill-info"><span class="skill-name">Git, GitHub & Version Control</span><span class="skill-level">92%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="92"></div></div>
-            </div>
+          <div class="skills-badge-wrap">
+            <span class="skill-chip"><span class="chip-dot"></span>SQL & DBMS</span>
+            <span class="skill-chip"><span class="chip-dot"></span>PostgreSQL</span>
+            <span class="skill-chip"><span class="chip-dot"></span>SQLite & MongoDB</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Flask & REST APIs</span>
+            <span class="skill-chip"><span class="chip-dot"></span>HTML5, CSS3, JavaScript</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Google Cloud Run</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Linux & Cloud Fundamentals</span>
+            <span class="skill-chip"><span class="chip-dot"></span>Git, GitHub & Version Control</span>
+            <span class="skill-chip"><span class="chip-dot"></span>VS Code & Jupyter Notebook</span>
           </div>
         </div>
 
@@ -508,25 +596,28 @@
         </div>
 
         <!-- Interactive Contact Form -->
-        <form id="contact-form" class="glass-card contact-form animate-on-scroll">
+        <form id="contact-form" class="glass-card contact-form animate-on-scroll" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="202e8e03-675a-414f-b5da-e3ae0b4d12ca" />
+          <input type="hidden" name="from_name" value="Portfolio Visitor Inquiry" />
+
           <div class="form-group">
             <label for="name">Your Name</label>
-            <input type="text" id="name" class="form-control" placeholder="John Doe" required />
+            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required />
           </div>
 
           <div class="form-group">
             <label for="email">Your Email</label>
-            <input type="email" id="email" class="form-control" placeholder="john@example.com" required />
+            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required />
           </div>
 
           <div class="form-group">
             <label for="subject">Subject</label>
-            <input type="text" id="subject" class="form-control" placeholder="Opportunity / Collaboration" required />
+            <input type="text" id="subject" name="subject" class="form-control" placeholder="Opportunity / Collaboration" required />
           </div>
 
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" class="form-control" placeholder="Type your message here..." required></textarea>
+            <textarea id="message" name="message" class="form-control" placeholder="Type your message here..." required></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%;">
@@ -550,7 +641,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 Kotte Panduranga Reddy. Built with HTML5, CSS3 & JavaScript.</p>
+      <p>© 2026 Kotte Panduranga Reddy. Built with AntiGravity.</p>
       <div class="hero-socials">
         <a href="https://github.com/PANDURANGAREDDY-19" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
         <a href="https://linkedin.com/in/pandurangareddy-kotte" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>

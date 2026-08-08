@@ -1,30 +1,30 @@
 :root {
-  /* Color Palette - Cyber Dark Theme default */
-  --bg-primary: #0a0d14;
-  --bg-secondary: #121824;
-  --bg-card: rgba(22, 30, 46, 0.7);
-  --bg-card-hover: rgba(30, 42, 66, 0.85);
-  --bg-glass: rgba(18, 24, 38, 0.65);
+  /* "Royal Temple Bronze & Sacred Gold" - Dark Mode Default */
+  --bg-primary: #08080a;
+  --bg-secondary: #111015;
+  --bg-card: rgba(20, 18, 26, 0.78);
+  --bg-card-hover: rgba(30, 27, 40, 0.92);
+  --bg-glass: rgba(16, 14, 22, 0.88);
   
-  --accent-cyan: #00f2fe;
-  --accent-blue: #4facfe;
-  --accent-purple: #7f00ff;
-  --accent-emerald: #00e676;
-  --accent-amber: #ffab00;
+  --accent-cyan: #e6c280;     /* Sacred Temple Gold */
+  --accent-blue: #d4a359;     /* Antique Bronze */
+  --accent-purple: #00e5ff;   /* Royal Teal Cyan */
+  --accent-emerald: #10b981;  /* Temple Emerald */
+  --accent-amber: #f59e0b;    /* Warm Amber */
   
-  --text-main: #f0f4f8;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-main: #fcfaf7;
+  --text-muted: #d5ccbe;
+  --text-dim: #9a9082;
   
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-highlight: rgba(0, 242, 254, 0.3);
+  --border-color: rgba(230, 194, 128, 0.18);
+  --border-highlight: rgba(230, 194, 128, 0.5);
   
-  --glow-cyan: 0 0 25px rgba(0, 242, 254, 0.35);
-  --glow-purple: 0 0 25px rgba(127, 0, 255, 0.35);
+  --glow-cyan: 0 4px 25px rgba(230, 194, 128, 0.28);
+  --glow-purple: 0 4px 25px rgba(212, 163, 89, 0.28);
   
-  --gradient-cyber: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #7f00ff 100%);
-  --gradient-text: linear-gradient(135deg, #00f2fe 0%, #38ef7d 100%);
-  --gradient-badge: linear-gradient(135deg, rgba(0,242,254,0.15) 0%, rgba(127,0,255,0.15) 100%);
+  --gradient-cyber: linear-gradient(135deg, #e6c280 0%, #d4a359 50%, #00e5ff 100%);
+  --gradient-text: linear-gradient(135deg, #ffffff 0%, #e6c280 100%);
+  --gradient-badge: linear-gradient(135deg, rgba(230,194,128,0.15) 0%, rgba(212,163,89,0.15) 100%);
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-code: 'Fira Code', monospace;
@@ -40,29 +40,30 @@
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-card-hover: rgba(241, 245, 249, 0.95);
-  --bg-glass: rgba(255, 255, 255, 0.8);
+  /* "Warm Sandstone & Sandalwood Gold" - Refined Light Mode */
+  --bg-primary: #f5efe6;
+  --bg-secondary: #faf6f0;
+  --bg-card: rgba(255, 252, 247, 0.92);
+  --bg-card-hover: rgba(247, 241, 232, 0.98);
+  --bg-glass: rgba(250, 245, 237, 0.92);
   
-  --accent-cyan: #0284c7;
-  --accent-blue: #2563eb;
-  --accent-purple: #7c3aed;
-  --accent-emerald: #059669;
+  --accent-cyan: #b8860b;     /* Rich Antique Gold */
+  --accent-blue: #996515;     /* Sandalwood Bronze */
+  --accent-purple: #0284c7;   /* Deep Royal Teal */
+  --accent-emerald: #059669;  /* Temple Emerald */
   --accent-amber: #d97706;
   
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #94a3b8;
+  --text-main: #2c221e;       /* Deep Mahogany Charcoal */
+  --text-muted: #54463d;      /* Warm Espresso Slate */
+  --text-dim: #7e6c5f;       /* Muted Sandalwood */
   
-  --border-color: rgba(15, 23, 42, 0.08);
-  --border-highlight: rgba(2, 132, 199, 0.3);
+  --border-color: rgba(184, 134, 11, 0.22);
+  --border-highlight: rgba(184, 134, 11, 0.5);
   
-  --glow-cyan: 0 4px 20px rgba(2, 132, 199, 0.15);
-  --glow-purple: 0 4px 20px rgba(124, 58, 237, 0.15);
+  --glow-cyan: 0 4px 20px rgba(184, 134, 11, 0.18);
+  --glow-purple: 0 4px 20px rgba(153, 101, 21, 0.18);
   
-  --gradient-cyber: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
-  --gradient-text: linear-gradient(135deg, #0284c7 0%, #059669 100%);
-  --gradient-badge: linear-gradient(135deg, rgba(2,132,199,0.08) 0%, rgba(124,58,237,0.08) 100%);
+  --gradient-cyber: linear-gradient(135deg, #b8860b 0%, #996515 50%, #0284c7 100%);
+  --gradient-text: linear-gradient(135deg, #2c221e 0%, #b8860b 100%);
+  --gradient-badge: linear-gradient(135deg, rgba(184,134,11,0.1) 0%, rgba(153,101,21,0.1) 100%);
 }
