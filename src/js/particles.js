@@ -8,37 +8,6 @@ export function initParticles() {
   let particles = [];
   let mouse = { x: null, y: null, radius: 150 };
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    init();
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.x;
-    mouse.y = e.y;
-  });
-
-  window.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 0) {
-      mouse.x = e.touches[0].clientX;
-      mouse.y = e.touches[0].clientY;
-    }
-  }, { passive: true });
-
-  window.addEventListener('touchend', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
   class Particle {
     constructor() {
       this.x = Math.random() * width;
@@ -88,6 +57,12 @@ export function initParticles() {
     }
   }
 
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    init();
+  }
+
   function connect() {
     const isMobile = width < 768;
     const maxDistance = isMobile ? 75 : 95;
@@ -120,6 +95,26 @@ export function initParticles() {
     requestAnimationFrame(animate);
   }
 
-  init();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.x;
+    mouse.y = e.y;
+  });
+  window.addEventListener('mouseleave', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  resize();
   animate();
 }
