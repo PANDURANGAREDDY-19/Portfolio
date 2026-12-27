@@ -12,9 +12,17 @@ function initParticles() {
   const snow = overlay.getContext("2d");
   if (!snow) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const surfaces = [navbar, ...navbar.querySelectorAll("a, button")].map((element) => ({ element, rect: null, depth: 0 }));
+  const surfaces = [navbar, ...navbar.querySelectorAll("a, button")].map((element) => ({
+    element,
+    rect: null,
+    banks: [],
+    cooldown: 0,
+    hovered: false,
+    focused: false
+  }));
+  const homeSurface = surfaces.find((surface) => surface.element === home);
   let enabled = true, frame, last = 0, width, height, flakes = [], debris = [];
-  let lastMeasure = 0, cooldown = 0, hoveringHome = false;
+  let lastMeasure = 0;
   try {
     enabled = localStorage.getItem("winter-snow") !== "off";
   } catch {
@@ -23,6 +31,11 @@ function initParticles() {
     for (const surface of surfaces) {
       const rect = surface.element.getBoundingClientRect();
       surface.rect = rect.width && rect.height ? rect : null;
+      const count = Math.max(2, Math.ceil(rect.width / 3));
+      if (surface.rect && surface.banks.length !== count) {
+        const previous = surface.banks;
+        surface.banks = Array.from({ length: count }, (_, i) => previous[Math.min(previous.length - 1, Math.floor(i * previous.length / count))] || 0);
+      }
     }
   }
   function resize() {
@@ -49,28 +62,37 @@ function initParticles() {
     context.arc(x, y, radius, 0, Math.PI * 2);
     context.fill();
   }
-  function clearBanks() {
+  function scatter(surface, i, removed, velocity) {
+    if (removed < 0.12 || !surface.rect) return;
+    const rect = surface.rect;
+    const x = rect.left + i * rect.width / (surface.banks.length - 1);
+    for (let j = 0; j < Math.min(4, Math.ceil(removed)); j++) {
+      const powder = Math.random() < 0.65;
+      debris.push({
+        x,
+        y: rect.top - surface.banks[i] - Math.random() * removed,
+        vx: velocity * (0.2 + Math.random() * 0.35) + (Math.random() - 0.5) * 22,
+        vy: -8 - Math.random() * (15 + Math.abs(velocity) * 0.07),
+        r: powder ? 0.5 + Math.random() : 1.1 + Math.random() * 1.7,
+        gravity: powder ? 110 : 340,
+        drag: powder ? 2.8 : 0.7,
+        life: 1 + Math.random() * 0.9,
+        angle: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 5
+      });
+    }
+    debris = debris.slice(-700);
+  }
+  function clearBanks(targets = surfaces) {
     if (!enabled || motion.matches) return;
     measure();
-    for (const surface of surfaces) {
-      const rect = surface.rect;
-      if (rect && surface.depth > 0.4) {
-        const count = Math.min(100, Math.ceil(rect.width / 7));
-        for (let i = 0; i < count; i++) {
-          debris.push({
-            x: rect.left + Math.random() * rect.width,
-            y: rect.top - Math.random() * surface.depth,
-            vx: (Math.random() - 0.5) * 100,
-            vy: -25 - Math.random() * 55,
-            r: 1.5 + Math.random() * Math.min(surface.depth, 5),
-            life: 1.6 + Math.random() * 0.6
-          });
-        }
-      }
-      surface.depth = 0;
+    for (const surface of targets) {
+      surface.banks.forEach((depth, i) => {
+        scatter(surface, i, depth, (Math.random() - 0.5) * 60);
+      });
+      surface.banks.fill(0);
+      surface.cooldown = 2;
     }
-    debris = debris.slice(-500);
-    cooldown = 2;
   }
   function draw(time) {
     const dt = Math.min((time - (last || time)) / 1e3, 0.05);
@@ -79,7 +101,6 @@ function initParticles() {
       measure();
       lastMeasure = time;
     }
-    cooldown = Math.max(0, cooldown - dt);
     ctx.clearRect(0, 0, width, height);
     snow.clearRect(0, 0, width, height);
     const light = document.documentElement.dataset.theme === "light";
@@ -99,16 +120,20 @@ function initParticles() {
     snow.shadowColor = "#6b8c9955";
     snow.shadowBlur = 2;
     for (const surface of surfaces) {
+      surface.cooldown = Math.max(0, surface.cooldown - dt);
       const rect = surface.rect;
       if (!rect) continue;
-      if (!cooldown && !hoveringHome) surface.depth = Math.min(9, surface.depth + dt * 0.65);
-      if (surface.depth < 0.3) continue;
+      if (!surface.cooldown && !surface.hovered && !surface.focused && !homeSurface.hovered && !homeSurface.focused) {
+        surface.banks = surface.banks.map((depth, i) => Math.min(8 + 1.3 * Math.sin(i * 0.33) + 0.6 * Math.sin(i * 0.91), depth + dt * (0.55 + 0.1 * Math.sin(i * 0.3))));
+      }
+      if (!surface.banks.some((depth) => depth > 0.15)) continue;
       snow.beginPath();
       snow.moveTo(rect.left + 3, rect.top + 1);
-      for (let x = 3; x <= rect.width - 3; x += 2) {
+      for (let i = 0; i < surface.banks.length; i++) {
+        const x = 3 + i * (rect.width - 6) / (surface.banks.length - 1);
         const edge = Math.min(1, x / 12, (rect.width - x) / 12);
-        const wave = 0.72 + 0.18 * Math.sin(x * 0.17) + 0.1 * Math.sin(x * 0.43);
-        snow.lineTo(rect.left + x, rect.top - surface.depth * edge * wave);
+        const wave = 0.9 + 0.1 * Math.sin(x * 0.17);
+        snow.lineTo(rect.left + x, rect.top - surface.banks[i] * edge * wave);
       }
       snow.lineTo(rect.right - 3, rect.top + 1);
       snow.closePath();
@@ -117,11 +142,19 @@ function initParticles() {
     snow.shadowBlur = 0;
     for (const chunk of debris) {
       chunk.life -= dt;
-      chunk.vy += 380 * dt;
+      chunk.vy += chunk.gravity * dt;
+      chunk.vx *= Math.exp(-chunk.drag * dt);
+      chunk.angle += chunk.spin * dt;
       chunk.x += chunk.vx * dt;
       chunk.y += chunk.vy * dt;
       snow.globalAlpha = Math.min(1, Math.max(0, chunk.life));
-      circle(snow, chunk.x, chunk.y, chunk.r);
+      snow.save();
+      snow.translate(chunk.x, chunk.y);
+      snow.rotate(chunk.angle);
+      snow.beginPath();
+      snow.ellipse(0, 0, chunk.r, chunk.r * 0.7, 0, 0, Math.PI * 2);
+      snow.fill();
+      snow.restore();
     }
     snow.globalAlpha = 1;
     debris = debris.filter((chunk) => chunk.life > 0 && chunk.y < height + 10);
@@ -139,15 +172,25 @@ function initParticles() {
     button.title = button.getAttribute("aria-label");
     if (active && !document.hidden) frame = requestAnimationFrame(draw);
   }
-  home.addEventListener("pointerenter", () => {
-    hoveringHome = true;
-    clearBanks();
-  });
-  home.addEventListener("pointerleave", () => {
-    hoveringHome = false;
-  });
-  home.addEventListener("focus", clearBanks);
-  home.addEventListener("click", clearBanks);
+  for (const surface of surfaces) {
+    if (surface.element === navbar) continue;
+    const clear = () => clearBanks(surface.element === home ? surfaces : [surface]);
+    surface.element.addEventListener("pointerenter", () => {
+      surface.hovered = true;
+      clear();
+    });
+    surface.element.addEventListener("pointerleave", () => {
+      surface.hovered = false;
+    });
+    surface.element.addEventListener("focus", () => {
+      surface.focused = true;
+      if (surface.element.matches(":focus-visible")) clear();
+    });
+    surface.element.addEventListener("blur", () => {
+      surface.focused = false;
+    });
+    surface.element.addEventListener("click", clear);
+  }
   button.addEventListener("click", () => {
     enabled = !enabled;
     try {
@@ -425,4 +468,4 @@ if (document.readyState === "loading") {
 } else {
   initApp();
 }
-//# sourceMappingURL=index-CUj6-EPV.js.map
+//# sourceMappingURL=index-iZ-GXqoE.js.map
