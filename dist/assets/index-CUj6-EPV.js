@@ -1,108 +1,166 @@
 function initParticles() {
   const canvas = document.getElementById("particle-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let width, height;
-  let particles = [];
-  let mouse = { x: null, y: null, radius: 150 };
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.size = Math.random() * 1.6 + 0.8;
-      this.speedX = (Math.random() - 0.5) * 0.35;
-      this.speedY = (Math.random() - 0.5) * 0.35;
-      this.alpha = Math.random() * 0.4 + 0.2;
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(230, 194, 128, ${this.alpha})`;
-      ctx.fill();
-    }
-    update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-      if (this.x < 0 || this.x > width) this.speedX *= -1;
-      if (this.y < 0 || this.y > height) this.speedY *= -1;
-      if (mouse.x != null && mouse.y != null) {
-        let dx = mouse.x - this.x;
-        let dy = mouse.y - this.y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < mouse.radius) {
-          const force = (mouse.radius - distance) / mouse.radius;
-          const directionX = dx / distance;
-          const directionY = dy / distance;
-          this.x -= directionX * force * 2;
-          this.y -= directionY * force * 2;
-        }
-      }
-    }
+  const button = document.getElementById("snow-toggle");
+  const navbar = document.querySelector(".navbar");
+  const home = document.querySelector(".nav-brand");
+  const ctx = canvas == null ? void 0 : canvas.getContext("2d");
+  if (!ctx || !button || !navbar || !home) return;
+  const overlay = document.createElement("canvas");
+  overlay.className = "navigation-snow";
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.appendChild(overlay);
+  const snow = overlay.getContext("2d");
+  if (!snow) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const surfaces = [navbar, ...navbar.querySelectorAll("a, button")].map((element) => ({ element, rect: null, depth: 0 }));
+  let enabled = true, frame, last = 0, width, height, flakes = [], debris = [];
+  let lastMeasure = 0, cooldown = 0, hoveringHome = false;
+  try {
+    enabled = localStorage.getItem("winter-snow") !== "off";
+  } catch {
   }
-  function init() {
-    particles = [];
-    const isMobile = width < 768;
-    const density = isMobile ? 24e3 : 16e3;
-    const count = Math.min(60, Math.floor(width * height / density));
-    for (let i = 0; i < count; i++) {
-      particles.push(new Particle());
+  function measure() {
+    for (const surface of surfaces) {
+      const rect = surface.element.getBoundingClientRect();
+      surface.rect = rect.width && rect.height ? rect : null;
     }
   }
   function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    init();
+    width = innerWidth;
+    height = innerHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    for (const [layer, context] of [[canvas, ctx], [overlay, snow]]) {
+      layer.width = width * dpr;
+      layer.height = height * dpr;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    flakes = Array.from({ length: Math.min(240, Math.max(90, Math.round(width / 6))) }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 0.8 + Math.random() * 2.5,
+      speed: 25 + Math.random() * 48,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    }));
+    measure();
   }
-  function connect() {
-    const isMobile = width < 768;
-    const maxDistance = isMobile ? 75 : 95;
-    for (let a = 0; a < particles.length; a++) {
-      for (let b = a; b < particles.length; b++) {
-        let dx = particles[a].x - particles[b].x;
-        let dy = particles[a].y - particles[b].y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < maxDistance) {
-          let opacity = (1 - distance / maxDistance) * 0.15;
-          ctx.strokeStyle = `rgba(230, 194, 128, ${opacity})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(particles[a].x, particles[a].y);
-          ctx.lineTo(particles[b].x, particles[b].y);
-          ctx.stroke();
+  function circle(context, x, y, radius) {
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.fill();
+  }
+  function clearBanks() {
+    if (!enabled || motion.matches) return;
+    measure();
+    for (const surface of surfaces) {
+      const rect = surface.rect;
+      if (rect && surface.depth > 0.4) {
+        const count = Math.min(100, Math.ceil(rect.width / 7));
+        for (let i = 0; i < count; i++) {
+          debris.push({
+            x: rect.left + Math.random() * rect.width,
+            y: rect.top - Math.random() * surface.depth,
+            vx: (Math.random() - 0.5) * 100,
+            vy: -25 - Math.random() * 55,
+            r: 1.5 + Math.random() * Math.min(surface.depth, 5),
+            life: 1.6 + Math.random() * 0.6
+          });
         }
       }
+      surface.depth = 0;
     }
+    debris = debris.slice(-500);
+    cooldown = 2;
   }
-  function animate() {
+  function draw(time) {
+    const dt = Math.min((time - (last || time)) / 1e3, 0.05);
+    last = time;
+    if (time - lastMeasure > 250) {
+      measure();
+      lastMeasure = time;
+    }
+    cooldown = Math.max(0, cooldown - dt);
     ctx.clearRect(0, 0, width, height);
-    particles.forEach((particle) => {
-      particle.update();
-      particle.draw();
-    });
-    connect();
-    requestAnimationFrame(animate);
-  }
-  window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = e.x;
-    mouse.y = e.y;
-  });
-  window.addEventListener("mouseleave", () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-  window.addEventListener("touchmove", (e) => {
-    if (e.touches.length > 0) {
-      mouse.x = e.touches[0].clientX;
-      mouse.y = e.touches[0].clientY;
+    snow.clearRect(0, 0, width, height);
+    const light = document.documentElement.dataset.theme === "light";
+    for (const flake of flakes) {
+      flake.y += flake.speed * dt;
+      flake.x += Math.sin(time / 2200 + flake.phase) * 16 * dt;
+      if (flake.y > height + 5) {
+        flake.y = -5;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x < -5) flake.x = width + 5;
+      if (flake.x > width + 5) flake.x = -5;
+      ctx.fillStyle = light ? `rgba(104,138,145,${flake.alpha})` : `rgba(240,249,255,${flake.alpha})`;
+      circle(ctx, flake.x, flake.y, flake.r);
     }
-  }, { passive: true });
-  window.addEventListener("touchend", () => {
-    mouse.x = null;
-    mouse.y = null;
+    snow.fillStyle = "#f1f8ff";
+    snow.shadowColor = "#6b8c9955";
+    snow.shadowBlur = 2;
+    for (const surface of surfaces) {
+      const rect = surface.rect;
+      if (!rect) continue;
+      if (!cooldown && !hoveringHome) surface.depth = Math.min(9, surface.depth + dt * 0.65);
+      if (surface.depth < 0.3) continue;
+      snow.beginPath();
+      snow.moveTo(rect.left + 3, rect.top + 1);
+      for (let x = 3; x <= rect.width - 3; x += 2) {
+        const edge = Math.min(1, x / 12, (rect.width - x) / 12);
+        const wave = 0.72 + 0.18 * Math.sin(x * 0.17) + 0.1 * Math.sin(x * 0.43);
+        snow.lineTo(rect.left + x, rect.top - surface.depth * edge * wave);
+      }
+      snow.lineTo(rect.right - 3, rect.top + 1);
+      snow.closePath();
+      snow.fill();
+    }
+    snow.shadowBlur = 0;
+    for (const chunk of debris) {
+      chunk.life -= dt;
+      chunk.vy += 380 * dt;
+      chunk.x += chunk.vx * dt;
+      chunk.y += chunk.vy * dt;
+      snow.globalAlpha = Math.min(1, Math.max(0, chunk.life));
+      circle(snow, chunk.x, chunk.y, chunk.r);
+    }
+    snow.globalAlpha = 1;
+    debris = debris.filter((chunk) => chunk.life > 0 && chunk.y < height + 10);
+    frame = requestAnimationFrame(draw);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    ctx.clearRect(0, 0, width, height);
+    snow.clearRect(0, 0, width, height);
+    const active = enabled && !motion.matches;
+    button.disabled = motion.matches;
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", motion.matches ? "Snowfall disabled by reduced-motion preference" : active ? "Pause snowfall" : "Enable snowfall");
+    button.title = button.getAttribute("aria-label");
+    if (active && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+  home.addEventListener("pointerenter", () => {
+    hoveringHome = true;
+    clearBanks();
   });
+  home.addEventListener("pointerleave", () => {
+    hoveringHome = false;
+  });
+  home.addEventListener("focus", clearBanks);
+  home.addEventListener("click", clearBanks);
+  button.addEventListener("click", () => {
+    enabled = !enabled;
+    try {
+      localStorage.setItem("winter-snow", enabled ? "on" : "off");
+    } catch {
+    }
+    sync();
+  });
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", sync);
+  motion.addEventListener("change", sync);
   resize();
-  animate();
+  sync();
 }
 function initTheme() {
   const toggleBtn = document.getElementById("theme-toggle");
@@ -124,10 +182,10 @@ function updateToggleIcon(theme) {
   if (!toggleBtn) return;
   if (theme === "light") {
     toggleBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
-    toggleBtn.setAttribute("title", "Switch to Dark Cyber Mode");
+    toggleBtn.setAttribute("title", "Switch to Winter Night Mode");
   } else {
     toggleBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
-    toggleBtn.setAttribute("title", "Switch to Clean Light Mode");
+    toggleBtn.setAttribute("title", "Switch to Snowy Day Mode");
   }
 }
 const projects = [
@@ -147,17 +205,14 @@ const projects = [
       <p>Developed an agentic AI system for public hospitals to streamline patient management and resource logistics in real-time.</p>
       <h4 style="margin: 1.2rem 0 0.5rem; color: var(--accent-cyan);">Key Architecture & Accomplishments:</h4>
       <ul style="padding-left: 1.2rem; color: var(--text-muted);">
-        <li>Deployed on <strong>Google Cloud Run</strong> ensuring auto-scaling and high availability during emergency peak loads.</li>
         <li>Designed multi-agent collaboration: <strong>Patient Inflow Predictor</strong> and <strong>Staff Allocation Agent</strong>.</li>
-        <li>Automated shortage forecasting for essential medicine and oxygen supplies with proactive alert triggers.</li>
         <li>Built automated night-shift reporting modules reducing manual handover overhead.</li>
-        <li>Combined data-driven ML forecasting algorithms with rule-based decision logic for realistic hospital simulation.</li>
       </ul>
     `
   },
   {
     id: "task-flash",
-    title: "TaskFlash – Micro-Task Time Management",
+    title: "TaskFlash – Student Time Management App",
     category: "fullstack",
     categoryLabel: "Full-Stack Web App",
     date: "Jul 2025 – Oct 2025",
@@ -171,10 +226,7 @@ const projects = [
       <p>TaskFlash is an intelligent time-management dashboard tailored for students struggling with procrastinated short breaks.</p>
       <h4 style="margin: 1.2rem 0 0.5rem; color: var(--accent-cyan);">Key Features & Engineering Highlights:</h4>
       <ul style="padding-left: 1.2rem; color: var(--text-muted);">
-        <li>Architected responsive glassmorphic frontend using vanilla HTML5, CSS3, and modern JavaScript.</li>
         <li>Engineered backend estimation algorithms delivering personalized 5-10 minute productive task suggestions.</li>
-        <li>Integrated visual progress analytics, task completion heatmaps, and habit streak tracking.</li>
-        <li>Optimized SQL database queries for rapid sub-second dashboard updates.</li>
       </ul>
     `
   },
@@ -206,7 +258,7 @@ const projects = [
     title: "GDG Hyderabad Agentathon",
     category: "hackathons",
     categoryLabel: "Guinness World Record Event",
-    date: "2025 / 2026",
+    date: "Hackathon participation",
     summary: "Participated in the Guinness World Record setting event for most participants in a single hackathon, focusing on collaborative AI agent development.",
     metrics: [
       { label: "Record", val: "Guinness World Record" },
@@ -312,7 +364,7 @@ function initAnimations() {
     setTimeout(typeEffect, speed);
   }
   if (typingTextEl) typingTextEl.textContent = roles[0];
-  setTimeout(typeEffect, 80);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(typeEffect, 80);
   const progressBar = document.getElementById("scroll-progress");
   window.addEventListener("scroll", () => {
     if (!progressBar) return;
@@ -340,45 +392,6 @@ function initAnimations() {
       a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
     });
   }, { passive: true });
-  const contactForm = document.getElementById("contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      showToast("Message sent! Panduranga Reddy will respond shortly.");
-      contactForm.reset();
-    });
-  }
-}
-function showToast(message) {
-  let container = document.querySelector(".toast-container");
-  if (!container) {
-    container = document.createElement("div");
-    container.className = "toast-container";
-    container.setAttribute("role", "status");
-    container.setAttribute("aria-live", "polite");
-    document.body.appendChild(container);
-  }
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("width", "20");
-  svg.setAttribute("height", "20");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("fill", "none");
-  svg.setAttribute("stroke", "#00e676");
-  svg.setAttribute("stroke-width", "2");
-  svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
-  const span = document.createElement("span");
-  span.textContent = message;
-  toast.appendChild(svg);
-  toast.appendChild(span);
-  container.appendChild(toast);
-  setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transition = "opacity 0.5s ease";
-    setTimeout(() => toast.remove(), 500);
-  }, 4e3);
 }
 function initApp() {
   initTheme();
@@ -391,15 +404,18 @@ function initApp() {
     mobileBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       navLinks.classList.toggle("active");
+      mobileBtn.setAttribute("aria-expanded", String(navLinks.classList.contains("active")));
     });
     document.querySelectorAll("#nav-links a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("active");
+        mobileBtn.setAttribute("aria-expanded", "false");
       });
     });
     document.addEventListener("click", (e) => {
       if (!navLinks.contains(e.target) && !mobileBtn.contains(e.target)) {
         navLinks.classList.remove("active");
+        mobileBtn.setAttribute("aria-expanded", "false");
       }
     });
   }
@@ -409,4 +425,4 @@ if (document.readyState === "loading") {
 } else {
   initApp();
 }
-//# sourceMappingURL=index-CE7ZtpDj.js.map
+//# sourceMappingURL=index-CUj6-EPV.js.map

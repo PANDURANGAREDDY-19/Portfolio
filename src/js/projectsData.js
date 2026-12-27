@@ -15,17 +15,14 @@ export const projects = [
       <p>Developed an agentic AI system for public hospitals to streamline patient management and resource logistics in real-time.</p>
       <h4 style="margin: 1.2rem 0 0.5rem; color: var(--accent-cyan);">Key Architecture & Accomplishments:</h4>
       <ul style="padding-left: 1.2rem; color: var(--text-muted);">
-        <li>Deployed on <strong>Google Cloud Run</strong> ensuring auto-scaling and high availability during emergency peak loads.</li>
         <li>Designed multi-agent collaboration: <strong>Patient Inflow Predictor</strong> and <strong>Staff Allocation Agent</strong>.</li>
-        <li>Automated shortage forecasting for essential medicine and oxygen supplies with proactive alert triggers.</li>
         <li>Built automated night-shift reporting modules reducing manual handover overhead.</li>
-        <li>Combined data-driven ML forecasting algorithms with rule-based decision logic for realistic hospital simulation.</li>
       </ul>
     `
   },
   {
     id: "task-flash",
-    title: "TaskFlash – Micro-Task Time Management",
+    title: "TaskFlash – Student Time Management App",
     category: "fullstack",
     categoryLabel: "Full-Stack Web App",
     date: "Jul 2025 – Oct 2025",
@@ -39,10 +36,7 @@ export const projects = [
       <p>TaskFlash is an intelligent time-management dashboard tailored for students struggling with procrastinated short breaks.</p>
       <h4 style="margin: 1.2rem 0 0.5rem; color: var(--accent-cyan);">Key Features & Engineering Highlights:</h4>
       <ul style="padding-left: 1.2rem; color: var(--text-muted);">
-        <li>Architected responsive glassmorphic frontend using vanilla HTML5, CSS3, and modern JavaScript.</li>
         <li>Engineered backend estimation algorithms delivering personalized 5-10 minute productive task suggestions.</li>
-        <li>Integrated visual progress analytics, task completion heatmaps, and habit streak tracking.</li>
-        <li>Optimized SQL database queries for rapid sub-second dashboard updates.</li>
       </ul>
     `
   },
@@ -74,7 +68,7 @@ export const projects = [
     title: "GDG Hyderabad Agentathon",
     category: "hackathons",
     categoryLabel: "Guinness World Record Event",
-    date: "2025 / 2026",
+    date: "Hackathon participation",
     summary: "Participated in the Guinness World Record setting event for most participants in a single hackathon, focusing on collaborative AI agent development.",
     metrics: [
       { label: "Record", val: "Guinness World Record" },

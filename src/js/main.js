@@ -17,17 +17,20 @@ function initApp() {
     mobileBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       navLinks.classList.toggle('active');
+      mobileBtn.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
     });
 
     document.querySelectorAll('#nav-links a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
+        mobileBtn.setAttribute('aria-expanded', 'false');
       });
     });
 
     document.addEventListener('click', (e) => {
       if (!navLinks.contains(e.target) && !mobileBtn.contains(e.target)) {
         navLinks.classList.remove('active');
+        mobileBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }

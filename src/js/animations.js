@@ -40,7 +40,7 @@ export function initAnimations() {
 
   // Set initial text immediately so it's visible before first tick
   if (typingTextEl) typingTextEl.textContent = roles[0];
-  setTimeout(typeEffect, 80);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(typeEffect, 80);
 
   // 2. Scroll Progress Bar
   const progressBar = document.getElementById('scroll-progress');
@@ -76,15 +76,7 @@ export function initAnimations() {
     });
   }, { passive: true });
 
-  // 7. Contact form
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast('Message sent! Panduranga Reddy will respond shortly.');
-      contactForm.reset();
-    });
-  }
+
 }
 
 export function showToast(message) {
